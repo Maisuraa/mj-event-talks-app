@@ -49,6 +49,188 @@
     --border-radius-pill: 9999px;
 }
 
+/* Light Theme Variables & Token Overrides */
+body.light-theme {
+    --bg-color: #f3f4f6;
+    --sidebar-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-bg-hover: rgba(255, 255, 255, 0.95);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-border-active: rgba(37, 99, 235, 0.5);
+    
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --text-subtle: #9ca3af;
+    --text-inverse: #ffffff;
+    
+    --accent-primary: #2563eb;
+    --accent-primary-hover: #1d4ed8;
+    --accent-primary-glow: rgba(37, 99, 235, 0.1);
+    
+    /* Category Color Systems for Light Theme */
+    --cat-feature: #047857;
+    --cat-feature-bg: rgba(4, 120, 87, 0.05);
+    --cat-feature-border: rgba(4, 120, 87, 0.15);
+    
+    --cat-change: #4f46e5;
+    --cat-change-bg: rgba(79, 70, 229, 0.05);
+    --cat-change-border: rgba(79, 70, 229, 0.15);
+    
+    --cat-issue: #b91c1c;
+    --cat-issue-bg: rgba(185, 28, 28, 0.05);
+    --cat-issue-border: rgba(185, 28, 28, 0.15);
+    
+    --cat-deprecation: #b45309;
+    --cat-deprecation-bg: rgba(180, 83, 9, 0.05);
+    --cat-deprecation-border: rgba(180, 83, 9, 0.15);
+    
+    --twitter-color: #0f1419;
+    --twitter-bg: #eff3f4;
+    --twitter-hover: #e7e9ea;
+}
+
+/* Light Theme Component Adjustments */
+body.light-theme .glow-bg {
+    opacity: 0.04;
+}
+
+body.light-theme .top-nav {
+    background-color: rgba(243, 244, 246, 0.85);
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+}
+
+body.light-theme #search-input {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme #search-input:focus {
+    background-color: #ffffff;
+    border-color: var(--accent-primary);
+}
+
+body.light-theme .date-header {
+    background-color: #f3f4f6;
+}
+
+body.light-theme .date-title {
+    background: linear-gradient(180deg, var(--text-main) 60%, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .date-relative {
+    background-color: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.05);
+    color: var(--text-muted);
+}
+
+body.light-theme .card-content code {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #be123c;
+}
+
+body.light-theme .filter-btn:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: var(--text-main);
+}
+
+body.light-theme .filter-btn.active {
+    background-color: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.15);
+    color: var(--accent-primary);
+}
+
+body.light-theme .filter-count {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: var(--text-muted);
+}
+
+body.light-theme .stat-card {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+body.light-theme .stat-card:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .modal-content {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme #tweet-textarea {
+    color: var(--text-main);
+}
+
+body.light-theme .tweet-preview-container {
+    background-color: rgba(0, 0, 0, 0.01);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .modal-header,
+body.light-theme .modal-footer {
+    border-bottom-color: rgba(0, 0, 0, 0.05);
+    border-top-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .toast {
+    background-color: #ffffff;
+    color: #111827;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .custom-checkbox {
+    border-color: #9ca3af;
+}
+
+body.light-theme .update-card.selected .custom-checkbox {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary);
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+    background: rgba(243, 244, 246, 0.5);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Theme Toggle Button Style */
+.theme-toggle-btn {
+    background: none;
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.light-theme .theme-toggle-btn:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: var(--text-main);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
 /* Reset & Base Styles */
 * {
     box-sizing: border-box;

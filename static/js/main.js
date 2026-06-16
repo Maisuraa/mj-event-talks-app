@@ -23,6 +23,11 @@ const tweetSelectedBtn = document.getElementById('tweet-selected-btn');
 const clearSelectedBtn = document.getElementById('clear-selected-btn');
 const toastContainer = document.getElementById('toast-container');
 
+// Theme Toggle Elements
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const themeSunIcon = document.getElementById('theme-sun-icon');
+const themeMoonIcon = document.getElementById('theme-moon-icon');
+
 // Tweet Modal Elements
 const tweetModal = document.getElementById('tweet-modal');
 const tweetTextarea = document.getElementById('tweet-textarea');
@@ -33,6 +38,7 @@ const publishTweetBtn = document.getElementById('publish-tweet-btn');
 
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
+    initializeTheme();
     fetchReleaseNotes();
     setupEventListeners();
 });
@@ -108,6 +114,41 @@ function setupEventListeners() {
 
     // Character Counter for Textarea
     tweetTextarea.addEventListener('input', updateCharCounter);
+
+    // Theme Toggle Button click
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+}
+
+// Initialize theme from localStorage
+function initializeTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+        if (themeSunIcon) themeSunIcon.style.display = 'block';
+        if (themeMoonIcon) themeMoonIcon.style.display = 'none';
+    } else {
+        document.body.classList.remove('light-theme');
+        if (themeSunIcon) themeSunIcon.style.display = 'none';
+        if (themeMoonIcon) themeMoonIcon.style.display = 'block';
+    }
+}
+
+// Toggle light/dark theme
+function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-theme');
+    if (isLight) {
+        localStorage.setItem('theme', 'light');
+        if (themeSunIcon) themeSunIcon.style.display = 'block';
+        if (themeMoonIcon) themeMoonIcon.style.display = 'none';
+        showToast('Light theme enabled', 'success');
+    } else {
+        localStorage.setItem('theme', 'dark');
+        if (themeSunIcon) themeSunIcon.style.display = 'none';
+        if (themeMoonIcon) themeMoonIcon.style.display = 'block';
+        showToast('Dark theme enabled', 'success');
+    }
 }
 
 // Fetch Release Notes from API
